@@ -5,9 +5,11 @@ import { Observable } from 'rxjs';
 import { Login } from '../models/login';
 import { Usuario } from '../models/usuario';
 
+import { API_BASE_URL } from '../config/api.config';
+
 @Injectable({ providedIn: 'root' })
 export class LoginService {
-  private apiUrl = 'http://localhost:8080/api/auth/login';
+  private apiUrl = `${API_BASE_URL}/auth/login`;
 
   constructor(private http: HttpClient) {}
 

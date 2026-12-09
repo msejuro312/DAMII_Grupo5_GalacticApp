@@ -5,22 +5,29 @@ import { Observable } from 'rxjs';
 import { Cliente } from '../models/cliente';
 import { Page } from '../models/page';
 
+import { API_BASE_URL } from '../config/api.config';
+
 @Injectable({ providedIn: 'root' })
 export class ClienteService {
-  private apiUrl = 'http://localhost:8080/api/clientes';
+  private apiUrl = `${API_BASE_URL}/clientes`;
 
   constructor(private http: HttpClient) {}
 
-  listarPaginado(page: number, size: number, criterio: string, texto: string,
-                 idZona: number | null): Observable<Page<Cliente>> {
+  listarPaginado(
+    page: number,
+    size: number,
+    criterio: string,
+    texto: string,
+    idZona: number | null,
+  ): Observable<Page<Cliente>> {
     return this.http.get<Page<Cliente>>(`${this.apiUrl}/paginado`, {
       params: {
         page,
         size,
         criterio,
         texto,
-        idZona: idZona ?? ''
-      }
+        idZona: idZona ?? '',
+      },
     });
   }
 

@@ -5,13 +5,19 @@ import { Observable } from 'rxjs';
 import { EstadoMenu, MenuSemanal, PlatoSeleccionable } from '../models/menu';
 import { PageResponse } from '../models/paginacion';
 
+import { API_BASE_URL } from '../config/api.config';
+
 @Injectable({ providedIn: 'root' })
 export class MenuService {
-  private readonly api = 'http://localhost:8080/api';
+  private readonly api = API_BASE_URL;
 
   constructor(private http: HttpClient) {}
 
-  listar(page: number, size: number, estado: EstadoMenu | ''): Observable<PageResponse<MenuSemanal>> {
+  listar(
+    page: number,
+    size: number,
+    estado: EstadoMenu | '',
+  ): Observable<PageResponse<MenuSemanal>> {
     let params = new HttpParams().set('page', String(page)).set('size', String(size));
 
     if (estado) {

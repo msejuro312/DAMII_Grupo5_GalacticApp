@@ -2,6 +2,8 @@ import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
+import { API_BASE_URL } from '../config/api.config';
+
 import {
   ClientePedido,
   EstadoPedido,
@@ -13,7 +15,7 @@ import { PageResponse } from '../models/paginacion';
 
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
-  private readonly api = 'http://localhost:8080/api';
+  private readonly api = API_BASE_URL;
 
   constructor(private http: HttpClient) {}
 
@@ -51,7 +53,7 @@ export class PedidoService {
   descargarPdf(id: number): Observable<HttpResponse<Blob>> {
     return this.http.get(`${this.api}/pedidos/${id}/pdf`, {
       responseType: 'blob',
-      observe: 'response'
+      observe: 'response',
     });
   }
 

@@ -5,22 +5,29 @@ import { Observable } from 'rxjs';
 import { Page } from '../models/page';
 import { Plato } from '../models/plato';
 
+import { API_BASE_URL } from '../config/api.config';
+
 @Injectable({ providedIn: 'root' })
 export class PlatoService {
-  private apiUrl = 'http://localhost:8080/api/platos';
+  private apiUrl = `${API_BASE_URL}/platos`;
 
   constructor(private http: HttpClient) {}
 
-  listarPaginado(page: number, size: number, criterio: string, texto: string,
-                 idCategoria: number | null): Observable<Page<Plato>> {
+  listarPaginado(
+    page: number,
+    size: number,
+    criterio: string,
+    texto: string,
+    idCategoria: number | null,
+  ): Observable<Page<Plato>> {
     return this.http.get<Page<Plato>>(`${this.apiUrl}/paginado`, {
       params: {
         page,
         size,
         criterio,
         texto,
-        idCategoria: idCategoria ?? ''
-      }
+        idCategoria: idCategoria ?? '',
+      },
     });
   }
 
