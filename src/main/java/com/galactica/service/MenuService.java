@@ -36,7 +36,7 @@ public class MenuService {
     }
 
     public MenuSemanal actual() {
-        return menuRepository.findFirstByEstadoAndFechaFinGreaterThanEqualOrderByFechaInicioAsc(EstadoMenu.PUBLICADO, hoy())
+        return menuRepository.findFirstByEstadoAndFechaInicioGreaterThanEqualOrderByFechaInicioAsc(EstadoMenu.PUBLICADO, hoy())
                 .orElseThrow(() -> ApiException.noEncontrado("Aún no hay un menú publicado"));
     }
 

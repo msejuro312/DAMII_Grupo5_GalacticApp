@@ -13,6 +13,11 @@ import java.util.Optional;
 public interface MenuSemanalRepository extends JpaRepository<MenuSemanal, Integer> {
     Optional<MenuSemanal> findFirstByEstadoAndFechaFinGreaterThanEqualOrderByFechaInicioAsc(EstadoMenu estado, LocalDate hoy);
 
+    Optional<MenuSemanal> findFirstByEstadoAndFechaInicioGreaterThanEqualOrderByFechaInicioAsc(
+            EstadoMenu estado,
+            LocalDate fecha
+    );
+
     boolean existsByEstadoAndFechaInicio(EstadoMenu estado, LocalDate fechaInicio);
 
     List<MenuSemanal> findByEstado(EstadoMenu estado);
@@ -20,4 +25,6 @@ public interface MenuSemanalRepository extends JpaRepository<MenuSemanal, Intege
     Page<MenuSemanal> findAllByOrderByFechaInicioDesc(Pageable pageable);
 
     Page<MenuSemanal> findByEstado(EstadoMenu estado, Pageable pageable);
+
+
 }
